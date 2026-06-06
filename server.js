@@ -18,7 +18,9 @@ wsServer.on("connection", function (websocket) {
 
   websocket.on("message", function (data) {
     console.log(`Received message: `, data.toString());
-    websocket.send(`pong message from the server`);
+    wsServer.clients.forEach(function (client) {
+      client.send(data.toString());
+    });
   });
 });
 httpServer.listen(port, function () {

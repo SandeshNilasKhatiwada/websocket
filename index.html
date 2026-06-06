@@ -7,14 +7,31 @@
   </head>
   <body>
     <h1>Web Sockets Server Demo</h1>
+    <div>
+      <input
+        type="text"
+        id="message-input"
+        placeholder="Type a message to send to the server"
+      />
+      <button id="send-button">Send</button>
+      <ul id="messages-container"></ul>
+    </div>
     <script>
+      const sendButton = document.getElementById("send-button");
+      const messageInput = document.getElementById("message-input");
+      const messagesContainer = document.getElementById("messages-container");
+
       const { port } = window.location;
       const connection = new WebSocket(`ws://localhost:${port}`);
+
       connection.onopen = () => {
-        connection.send("ping hello from the client");
         connection.onmessage = (message) => {
-          console.log("Message from server ", message.data);
+          console.log("Received message from server:", message.data);
         };
+        sendButton.addEventListener("click", (ev) => {
+          const value = messageInput.value;
+          connection.send(JSON.stringify(value));
+        });
       };
     </script>
   </body>
